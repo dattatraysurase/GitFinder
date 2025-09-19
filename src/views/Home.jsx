@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import BGVIDEO from "../assets/githubvideo4.mp4"
 import { Link } from 'react-router-dom'
 import Appinput from '../components/Appinput'
+import Navbar from '../components/Navbar'
 import axios from 'axios'
 
 
@@ -33,13 +34,14 @@ const Home = () => {
   }
 
 
-  document.title = "GitFinder"
 
 
 
   return (
-    <div className='h-screen w-screen bg-black flex justify-center items-center'>
-      <div className='h-full w-full fixed top-0 left-0'>
+    <>
+    <Navbar/>
+    <div className='h-screen w-screen bg-black flex justify-center items-center mt-20'>
+      <div className='h-full w-full absolute'>
         <video autoPlay loop muted className='h-full w-full object-contain blur-sm'>
           <source src={BGVIDEO} type="video/mp4" />
         </video>
@@ -52,7 +54,7 @@ const Home = () => {
 
         <div className='flex mt-4 gap-4'>
           <Appinput placeholder='search user' type='text' onChange={(text) => setUsername(text)} />
-          <button className='h-[50px] w-[8vw] bg-blue-700 rounded-[6px] border-[1px] border-solid border-white  text-white font-bold hover:bg-blue-900 cursor-pointer' onClick={() => loadUser(Username)}>Search</button>
+          <button className='h-[50px] w-[8vw] bg-blue-700 rounded-[6px] border-[1px] border-solid border-white  text-white font-bold flex items-center justify-center gap-2 hover:bg-blue-900 cursor-pointer' onClick={() => loadUser(Username)}><i class="fa-solid fa-magnifying-glass"></i>Search</button>
         </div>
 
 
@@ -74,6 +76,7 @@ const Home = () => {
 
 
     </div>
+    </>
   )
 }
 
